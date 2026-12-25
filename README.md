@@ -17,9 +17,9 @@
 
 ## Install
 
-There is no release yet: [build the plugin](#development) and install it from its folder.
+Download `distortriver.blood-0.1.0.oiplugin` from [Releases](https://github.com/distortriver/openidea-blood/releases/latest). In OpenIDEA open **Settings › Plugins**, then the gear menu, **Install Plugin from Package File…**. OpenIDEA warns that the file is not signed and shows the permissions: select `process:blood` there, it is off by default.
 
-The server, runs and tests need `blood` on your `PATH` and the `process:blood` permission. Without them highlighting, structure, folding, icons and snippets still work.
+The server, runs and tests need that permission and `blood` on your `PATH`. Without them highlighting, structure, folding, icons and snippets still work.
 
 OpenIDEA approves the exact `blood` file it found. If you install Blood after the plugin, or update it, clear `process:blood` in **Settings › Plugins › Blood** and select it again.
 
