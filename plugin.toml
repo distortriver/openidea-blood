@@ -1,0 +1,93 @@
+id = "distortriver.blood"
+name = "Blood"
+version = "0.1.0"
+description = "Blood language support: highlighting that knows contextual keywords, structure, folding, the blood lsp server, file icons, and tests you run from the gutter."
+authors = ["Nikolay Skinteev"]
+license = "MIT"
+homepage = "https://github.com/distortriver/openidea-blood"
+change-notes = "0.1.0: first version."
+categories = ["languages"]
+icon = "icon.svg"
+engines.openidea = "^1.20"
+wasm = "dist/plugin.wasm"
+activation = ["on-language:blood"]
+
+[capabilities]
+required = ["editor.read", "project.read"]
+optional = ["process:blood"]
+
+[capabilities.reasons]
+"editor.read" = "Finds the test at the caret for Run Test or main at Caret."
+"project.read" = "Finds the package a file belongs to, to run its tests and main from there."
+"process:blood" = "Starts the Blood language server, builds, runs and tests. Without it you keep highlighting, structure and snippets."
+
+[[contributes.languages]]
+path = "languages/blood.toml"
+
+[[contributes.providers]]
+kinds = ["gutter-actions"]
+languages = ["blood"]
+
+[[contributes.commands]]
+id = "run"
+title = "Run Test or main at Caret"
+category = "Blood"
+
+[[contributes.runDetectors]]
+id = "run"
+name = "blood run"
+files = ["package.blood", "workspace.blood"]
+command = "blood"
+args = ["run"]
+
+# The full listing, because piped output leaves passed tests out.
+[[contributes.runDetectors]]
+id = "test"
+name = "blood test"
+files = ["package.blood", "workspace.blood"]
+command = "blood"
+args = ["test", "--format=tty", "--no-color"]
+test = true
+framework = "plugin"
+
+[[contributes.runDetectors]]
+id = "check"
+name = "blood check"
+files = ["package.blood", "workspace.blood"]
+command = "blood"
+args = ["check"]
+
+[[contributes.runDetectors]]
+id = "lint"
+name = "blood lint"
+files = ["package.blood", "workspace.blood"]
+command = "blood"
+args = ["lint"]
+
+[[contributes.snippets]]
+language = "blood"
+path = "snippets/blood.json"
+
+[[contributes.fileTemplates]]
+id = "file"
+name = "Blood File"
+extension = "blood"
+path = "templates/file.blood"
+
+# The IDE asks the icon added last first, so the special names come after `*.blood`.
+[[contributes.fileIcons]]
+id = "blood"
+patterns = ["*.blood"]
+icon = "icons/blood.svg"
+
+[[contributes.fileIcons]]
+id = "blood-test"
+patterns = ["*_tests.blood", "*_test.blood"]
+icon = "icons/blood-test.svg"
+iconDark = "icons/blood-test_dark.svg"
+
+[[contributes.fileIcons]]
+id = "blood-package"
+patterns = ["package.blood", "workspace.blood"]
+icon = "icons/blood-package.svg"
+iconDark = "icons/blood-package_dark.svg"

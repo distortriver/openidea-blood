@@ -1,0 +1,23 @@
+[package]
+name = "openidea-plugin-blood"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+# A plugin builds on its own (target wasm32-wasip2), outside any workspace.
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The SDK's release decides the oldest OpenIDEA the plugin loads in: v0.1.57 has plugin API 1.20.
+openidea-plugin = { git = "https://github.com/l0ng-ai/openidea", tag = "v0.1.57" }
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"

@@ -1,0 +1,15 @@
+query-v2 test scope=workspace
+app.greets (depth 0, Direct) native
+  pass cases=1
+app_tests.adds numbers (depth 0, Direct) unprepared
+app_tests.fails on purpose (depth 0, Direct) native
+  fail cases=1: blood failure: assert failed in app:app_tests.fails on purpose#598928654b26 (extra_tests.blood:7)
+3 != 4
+
+  rerun: blood test 'app_tests.fails on purpose' --engine native
+  note: if this flaked, parameterize the test with `(seed: u64)` and run `--seeds 0:64` to capture a replayable `bt1_` token
+refused app_tests.adds numbers: [check] rejected untyped_literal: the literal has no type from its slot: annotate the binding (`let n: u64 = 0`), suffix it (`1u64`), or type the field or parameter it fills (app_tests.adds numbers) at extra_tests.blood:3:30 (expr 3)
+ --> extra_tests.blood:3:30
+  |
+3 | test "adds numbers" { assert 1 + 1 == 2 }
+listed=0 picked=3 executed=1 passed=1 failed=1 skipped=0 refused=1 cached=1

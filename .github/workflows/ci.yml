@@ -1,0 +1,44 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BLOOD_VERSION: 0.0.22
+      # The plugin checker of this OpenIDEA release.
+      OPENIDEA_VERSION: 0.1.62
+      CHECKER_SHA256: 7e2300530bcee0dfc339199433c8a3f7ab9964abdce2844a7298e0330972686f
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup target add wasm32-wasip2
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --release --all-targets -- -D warnings
+      - name: Fetch Blood's own sources as test input
+        run: git clone --depth 1 --branch "v$BLOOD_VERSION" https://github.com/anomalyco/blood "$RUNNER_TEMP/blood"
+      - run: cargo test --locked --release -- --nocapture
+        env:
+          BLOOD_CORPUS: ${{ runner.temp }}/blood
+      - name: Build the plugin
+        run: |
+          cargo build --locked --release --target wasm32-wasip2
+          mkdir -p dist
+          cp target/wasm32-wasip2/release/openidea_plugin_blood.wasm dist/plugin.wasm
+      - name: Check it the way OpenIDEA does on install
+        run: |
+          curl -fsSL --retry 3 -o checker.gz "https://github.com/l0ng-ai/openidea/releases/download/v$OPENIDEA_VERSION/openidea-plugin-linux-x86_64.gz"
+          echo "$CHECKER_SHA256  checker.gz" | sha256sum --check
+          gunzip checker.gz
+          chmod +x checker
+          ./checker check .

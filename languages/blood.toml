@@ -1,0 +1,29 @@
+id = "blood"
+name = "Blood"
+extensions = ["blood"]
+first-line = '^#!.*\bblood\b'
+line-comment = "//"
+indent = { tab-size = 4, insert-spaces = true }
+scratch-template = '''
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$END$\n")?
+}
+'''
+
+[editing]
+string-prefixes = ["r", "b", "c"]
+
+[[language-servers]]
+name = "blood"
+command = "blood"
+args = ["lsp"]
+root-markers = ["workspace.blood", "package.blood"]
+# Everything but `document-symbol`: the plugin's own structure also lists fields and variants,
+# and the IDE asks the plugin only when no server answers.
+features = [
+    "completion", "inline-completion", "hover", "signature-help", "definition", "declaration", "type-definition",
+    "implementation", "references", "document-highlight", "workspace-symbol", "code-action", "code-lens", "rename",
+    "formatting", "inlay-hint", "semantic-tokens", "document-link", "call-hierarchy", "type-hierarchy",
+    "folding-range", "selection-range", "diagnostics",
+]
+install-hint = "Install Blood (https://blood-lang.org) and add it to PATH"

@@ -1,0 +1,77 @@
+{
+  "Main function": {
+    "prefix": "main",
+    "body": ["pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {", "    std.sys.Stdio.write_out(\"${1:hello}\\n\")?$0", "}"],
+    "description": "Program entry point"
+  },
+  "Function": {
+    "prefix": "fn",
+    "body": ["fn ${1:name}(${2}) -> ${3:u64} {", "    $0", "}"],
+    "description": "Function"
+  },
+  "Public function": {
+    "prefix": "pfn",
+    "body": ["pub fn ${1:name}(${2}) -> ${3:u64} {", "    $0", "}"],
+    "description": "Public function"
+  },
+  "Test": {
+    "prefix": "test",
+    "body": ["test \"${1:name}\" {", "    assert ${2:true}$0", "}"],
+    "description": "Test"
+  },
+  "Property test": {
+    "prefix": "prop",
+    "body": ["prop \"${1:name}\" (${2:n: u64}) {", "    assert ${3:true}$0", "}"],
+    "description": "Property test"
+  },
+  "Struct": {
+    "prefix": "struct",
+    "body": ["pub struct ${1:Name} {", "    pub ${2:field}: ${3:u64}$0", "}"],
+    "description": "Struct"
+  },
+  "Enum": {
+    "prefix": "enum",
+    "body": ["@derive(Copy, Eq)", "pub enum ${1:Name} {", "    ${2:First}", "    ${3:Second}$0", "}"],
+    "description": "Enum"
+  },
+  "Trait implementation": {
+    "prefix": "impl",
+    "body": ["impl ${1:Trait} for ${2:Type} {", "    $0", "}"],
+    "description": "Trait implementation"
+  },
+  "For loop": {
+    "prefix": "for",
+    "body": ["for ${1:x} in ${2:xs} {", "    $0", "}"],
+    "description": "Loop over a collection or a range"
+  },
+  "Loop with state": {
+    "prefix": "loop",
+    "body": ["loop (${1:i}: ${2:u64} = ${3:0}) {", "    if ${4:i == 10} { break }", "    continue(${5:i + 1})$0", "}"],
+    "description": "Loop that passes its state to the next round"
+  },
+  "If a value is there": {
+    "prefix": "ifs",
+    "body": ["if ${1:option} is .Some(${2:value}) {", "    $0", "}"],
+    "description": "Run when an Option has a value"
+  },
+  "Let or return": {
+    "prefix": "lets",
+    "body": ["let .Some(${1:value}) = ${2:option} else { ${3:return} }$0"],
+    "description": "Take the value of an Option or leave"
+  },
+  "Match on Option": {
+    "prefix": "matcho",
+    "body": ["match ${1:option} {", "    .Some(${2:value}) => $0", "    .None => ${3:()}", "}"],
+    "description": "Both cases of an Option"
+  },
+  "Try and catch": {
+    "prefix": "try",
+    "body": ["try {", "    $0", "} catch {", "    ${1:Error} { .. } => ${2:()}", "}"],
+    "description": "Handle an error here"
+  },
+  "Provide services": {
+    "prefix": "provide",
+    "body": ["provide { ${1:MyLayer} } {", "    $0", "}"],
+    "description": "Run a block with services"
+  }
+}
