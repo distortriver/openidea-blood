@@ -1,11 +1,11 @@
 id = "distortriver.blood"
 name = "Blood"
-version = "0.1.0"
+version = "0.1.1"
 description = "Blood language support: highlighting that knows contextual keywords, structure, folding, the blood lsp server, file icons, and tests you run from the gutter."
 authors = ["Nikolay Skinteev"]
 license = "MIT"
 homepage = "https://github.com/distortriver/openidea-blood"
-change-notes = "0.1.0: first version."
+change-notes = "0.1.1: file icons are centred, and the test icon lines up with the others. 0.1.0: first version."
 categories = ["languages"]
 icon = "icon.svg"
 engines.openidea = "^1.20"
